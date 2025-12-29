@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nexus | Sync Complete</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1449 50%, #24243e 100%);
+            color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0%   { opacity: 0; transform: scale(0.7) translateY(40px); }
+            60%  { opacity: 1; transform: scale(1.05) translateY(-10px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        .checkmark-circle {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .checkmark {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: #00ff88;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0 0 0 #00ff88;
+            animation: fill .6s ease-in-out .4s forwards, scale .4s ease-in-out .4s both;
+        }
+
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            stroke: #00ff88;
+            fill: none;
+            animation: stroke 0.7s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark__check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+        }
+
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes scale {
+            0%, 100% { transform: none; }
+            50%      { transform: scale3d(1.1, 1.1, 1); }
+        }
+
+        @keyframes fill {
+            from { fill: transparent }
+            to   { fill: rgba(0, 255, 136, 0.15) }
+        }
+
+        h1 {
+            color: #00ff88;
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 255, 136, 0.3);
+        }
+
+        p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00ff88 0%, #00d2ff 100%);
+            box-shadow: 0 6px 25px rgba(0, 255, 136, 0.35);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+            box-shadow: 0 6px 25px rgba(58, 123, 213, 0.35);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 210, 255, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="success-card">
+    <div class="checkmark-circle">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+    </div>
+
+    <h1>SYNC COMPLETE</h1>
+    <p>Your student profile has been successfully injected<br>into the Grand Master Table.</p>
+
+    <div class="btn-container">
+        <a href="index.html" class="btn btn-primary">Add Another Student</a>
+        <a href="listStudents" class="btn btn-secondary">View Master Table</a>
+    </div>
+</div>
+
+</body>
+</html>

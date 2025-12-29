@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus DataSplit | Full Sync</title>
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex; justify-content: center; align-items: center;
+            padding: 30px; color: white;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px; padding: 40px;
+            width: 100%; max-width: 620px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center; font-size: 2rem; margin-bottom: 10px;
+            color: #00d2ff; letter-spacing: 3px; text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center; color: rgba(255,255,255,0.5);
+            font-size: 0.95rem; margin-bottom: 35px;
+        }
+
+        h3 {
+            font-size: 1rem; color: #00d2ff; margin: 30px 0 15px;
+            padding-bottom: 8px; border-bottom: 1px solid rgba(0, 210, 255, 0.15);
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .form-group { margin-bottom: 18px; }
+
+        label {
+            display: block; font-size: 0.82rem; margin-bottom: 6px;
+            color: #00d2ff; font-weight: 500;
+        }
+
+        input {
+            width: 100%; padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px; color: white; font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        input:focus {
+            outline: none; border-color: #00d2ff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.18);
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-sync {
+            width: 100%; padding: 16px;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            border: none; border-radius: 12px; color: white;
+            font-size: 1.1rem; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 1.5px; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.35);
+        }
+
+        .btn-sync:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0, 210, 255, 0.5); }
+
+        .btn-view {
+            width: 100%; padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            border-radius: 12px; color: #00d2ff;
+            font-size: 0.9rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease;
+            text-align: center; text-decoration: none;
+        }
+
+        .btn-view:hover {
+            background: rgba(0, 210, 255, 0.1);
+            border-color: #00d2ff;
+            color: white;
+        }
+
+        .btn-sync:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <h1>Nexus Full Sync</h1>
+    <div class="subtitle">Complete Student Profile Registration</div>
+
+    <form id="studentForm">
+        <h3>Primary Identity</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label>Student ID *</label>
+                <input type="text" name="studentId" placeholder="e.g. 005" required>
+            </div>
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" placeholder="Enter full name" required>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label>Class/Grade *</label>
+                <input type="text" name="studentClass" placeholder="e.g. Mech" required>
+            </div>
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob">
+            </div>
+        </div>
+
+        <h3>Family & Background</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" name="fatherName">
+            </div>
+            <div class="form-group">
+                <label>Mother's Name</label>
+                <input type="text" name="motherName">
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label>Mother Tongue</label>
+                <input type="text" name="motherTongue">
+            </div>
+            <div class="form-group">
+                <label>Native Place</label>
+                <input type="text" name="nativePlace">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Family Annual Income (₹)</label>
+            <input type="number" name="income" placeholder="780000">
+        </div>
+
+        <h3>Contact & Identification</h3>
+        <div class="grid">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phoneNumber">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Aadhaar Number</label>
+            <input type="text" name="aadharNumber" placeholder="12 Digit Number">
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn-sync" onclick="saveData()">Initialize Full Sync</button>
+            <a href="listStudents" class="btn-view">View Existing Master Table</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    async function saveData() {
+        const btn = document.querySelector('.btn-sync');
+        const originalText = btn.textContent;
+        const form = document.getElementById('studentForm');
+
+        if (!form.elements['studentId'].value || !form.elements['name'].value || !form.elements['studentClass'].value) {
+            alert("Error: Student ID, Name, and Class are mandatory!");
+            return;
+        }
+
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "SYNCING TO NEXUS...";
+
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+
+        for (const [key, value] of formData) {
+            if (key === 'income' && !value) {
+                params.append(key, "0");
+            } else {
+                params.append(key, value.toString().trim());
+            }
+        }
+
+        try {
+            const response = await fetch('saveStudent', {
+                method: 'POST',
+                body: params,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            });
+
+            if (response.ok) {
+                window.location.href = 'success.html';
+            } else {
+                alert("Master Table Conflict: Check if Student ID already exists.");
+            }
+        } catch (error) {
+            alert("Connection error! Server unreachable.");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
+        }
+    }
+</script>
+
+</body>
+</html>

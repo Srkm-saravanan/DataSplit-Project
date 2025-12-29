@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="1-initial-big-table" author="your_name">
+        <createTable tableName="student_table">
+            <column name="student_id" type="VARCHAR(50)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(100)"/>
+            <column name="class" type="VARCHAR(20)"/>
+            <column name="age" type="INT"/>
+            <column name="dob" type="DATE"/>
+            <column name="father_name" type="VARCHAR(100)"/>
+            <column name="mother_name" type="VARCHAR(100)"/>
+            <column name="mother_tongue" type="VARCHAR(50)"/>
+            <column name="native_place" type="VARCHAR(100)"/>
+            <column name="income" type="DECIMAL(15,2)"/>
+            <column name="email" type="VARCHAR(100)"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="aadhar_number" type="VARCHAR(20)"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

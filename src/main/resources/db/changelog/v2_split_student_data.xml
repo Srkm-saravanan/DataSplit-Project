@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="create-details-table" author="your_name">
+        <createTable tableName="student_details">
+            <column name="detail_id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="VARCHAR(50)">
+                <constraints nullable="false" foreignKeyName="fk_student_details_parent" referencedTableName="student_table" referencedColumnNames="student_id"/>
+            </column>
+            <column name="age" type="INT"/>
+            <column name="dob" type="DATE"/>
+            <column name="father_name" type="VARCHAR(100)"/>
+            <column name="mother_name" type="VARCHAR(100)"/>
+            <column name="mother_tongue" type="VARCHAR(50)"/>
+            <column name="native_place" type="VARCHAR(100)"/>
+            <column name="income" type="DECIMAL(15,2)"/>
+            <column name="email" type="VARCHAR(100)"/>
+            <column name="phone_number" type="VARCHAR(20)"/>
+            <column name="aadhar_number" type="VARCHAR(20)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="drop-old-columns" author="your_name">
+        <dropColumn tableName="student_table" columnName="age"/>
+        <dropColumn tableName="student_table" columnName="dob"/>
+        <dropColumn tableName="student_table" columnName="father_name"/>
+        <dropColumn tableName="student_table" columnName="mother_name"/>
+        <dropColumn tableName="student_table" columnName="mother_tongue"/>
+        <dropColumn tableName="student_table" columnName="native_place"/>
+        <dropColumn tableName="student_table" columnName="income"/>
+        <dropColumn tableName="student_table" columnName="email"/>
+        <dropColumn tableName="student_table" columnName="phone_number"/>
+        <dropColumn tableName="student_table" columnName="aadhar_number"/>
+    </changeSet>
+
+</databaseChangeLog>
